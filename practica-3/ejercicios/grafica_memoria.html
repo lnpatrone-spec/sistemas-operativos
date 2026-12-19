@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+<meta charset='UTF-8'>
+<title>Mapa de Memoria - Mejor Hueco (Best Fit)</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; padding: 24px; max-width: 1100px; margin: auto; }
+  h1 { margin-bottom: 4px; }
+  .sub { color: #475569; margin-bottom: 24px; }
+  .fila { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 16px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+  .cabecera { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 14px; }
+  .instante { font-weight: 700; background: #0f172a; color: #fff; padding: 3px 10px; border-radius: 999px; }
+  .eventos { color: #334155; }
+  .barra { display: flex; width: 100%; height: 46px; border: 2px solid #334155; border-radius: 6px; overflow: hidden; }
+  .bloque { display: flex; flex-direction: column; justify-content: center; align-items: center; border-right: 1px solid #64748b; font-size: 12px; overflow: hidden; white-space: nowrap; }
+  .bloque:last-child { border-right: none; }
+  .regla { display: flex; justify-content: space-between; font-size: 11px; color: #64748b; margin-top: 4px; }
+</style>
+</head>
+<body>
+<h1>Simulacion de Particiones Dinamicas</h1>
+<p class='sub'>Algoritmo: <strong>Mejor Hueco (Best Fit)</strong> | Memoria total: <strong>2000 uds</strong></p>
+<div class='fila'>
+  <div class='cabecera'>
+    <span class='instante'>Instante 10</span>
+    <span class='eventos'>Entra OS (200 uds)</span>
+  </div>
+  <div class='barra'>
+    <div class='bloque' style='width: 10%; background-color: #d1fae5;' title='Inicio: 0 | Estado: OS | Tamano: 200'>
+      <strong>OS</strong>
+      <span>0 (200)</span>
+    </div>
+    <div class='bloque' style='width: 90%; background-color: #e2e8f0;' title='Inicio: 200 | Estado: hueco | Tamano: 1800'>
+      <strong>hueco</strong>
+      <span>200 (1800)</span>
+    </div>
+  </div>
+  <div class='regla'><span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000</span></div>
+</div>
+<div class='fila'>
+  <div class='cabecera'>
+    <span class='instante'>Instante 20</span>
+    <span class='eventos'>Entra P1 (300 uds)</span>
+  </div>
+  <div class='barra'>
+    <div class='bloque' style='width: 10%; background-color: #d1fae5;' title='Inicio: 0 | Estado: OS | Tamano: 200'>
+      <strong>OS</strong>
+      <span>0 (200)</span>
+    </div>
+    <div class='bloque' style='width: 15%; background-color: #dbeafe;' title='Inicio: 200 | Estado: P1 | Tamano: 300'>
+      <strong>P1</strong>
+      <span>200 (300)</span>
+    </div>
+    <div class='bloque' style='width: 75%; background-color: #e2e8f0;' title='Inicio: 500 | Estado: hueco | Tamano: 1500'>
+      <strong>hueco</strong>
+      <span>500 (1500)</span>
+    </div>
+  </div>
+  <div class='regla'><span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000</span></div>
+</div>
+<div class='fila'>
+  <div class='cabecera'>
+    <span class='instante'>Instante 30</span>
+    <span class='eventos'>Entra PE1 (800 uds)</span>
+  </div>
+  <div class='barra'>
+    <div class='bloque' style='width: 10%; background-color: #d1fae5;' title='Inicio: 0 | Estado: OS | Tamano: 200'>
+      <strong>OS</strong>
+      <span>0 (200)</span>
+    </div>
+    <div class='bloque' style='width: 15%; background-color: #dbeafe;' title='Inicio: 200 | Estado: P1 | Tamano: 300'>
+      <strong>P1</strong>
+      <span>200 (300)</span>
+    </div>
+    <div class='bloque' style='width: 40%; background-color: #e0e7ff;' title='Inicio: 500 | Estado: PE1 | Tamano: 800'>
+      <strong>PE1</strong>
+      <span>500 (800)</span>
+    </div>
+    <div class='bloque' style='width: 35%; background-color: #e2e8f0;' title='Inicio: 1300 | Estado: hueco | Tamano: 700'>
+      <strong>hueco</strong>
+      <span>1300 (700)</span>
+    </div>
+  </div>
+  <div class='regla'><span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000</span></div>
+</div>
+<div class='fila'>
+  <div class='cabecera'>
+    <span class='instante'>Instante 40</span>
+    <span class='eventos'>Entra P2 (200 uds)</span>
+  </div>
+  <div class='barra'>
+    <div class='bloque' style='width: 10%; background-color: #d1fae5;' title='Inicio: 0 | Estado: OS | Tamano: 200'>
+      <strong>OS</strong>
+      <span>0 (200)</span>
+    </div>
+    <div class='bloque' style='width: 15%; background-color: #dbeafe;' title='Inicio: 200 | Estado: P1 | Tamano: 300'>
+      <strong>P1</strong>
+      <span>200 (300)</span>
+    </div>
+    <div class='bloque' style='width: 40%; background-color: #e0e7ff;' title='Inicio: 500 | Estado: PE1 | Tamano: 800'>
+      <strong>PE1</strong>
+      <span>500 (800)</span>
+    </div>
+    <div class='bloque' style='width: 10%; background-color: #fef3c7;' title='Inicio: 1300 | Estado: P2 | Tamano: 200'>
+      <strong>P2</strong>
+      <span>1300 (200)</span>
+    </div>
+    <div class='bloque' style='width: 25%; background-color: #e2e8f0;' title='Inicio: 1500 | Estado: hueco | Tamano: 500'>
+      <strong>hueco</strong>
+      <span>1500 (500)</span>
+    </div>
+  </div>
+  <div class='regla'><span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000</span></div>
+</div>
+<div class='fila'>
+  <div class='cabecera'>
+    <span class='instante'>Instante 50</span>
+    <span class='eventos'>Entra PE2 (300 uds)</span>
+  </div>
+  <div class='barra'>
+    <div class='bloque' style='width: 10%; background-color: #d1fae5;' title='Inicio: 0 | Estado: OS | Tamano: 200'>
+      <strong>OS</strong>
+      <span>0 (200)</span>
+    </div>
+    <div class='bloque' style='width: 15%; background-color: #dbeafe;' title='Inicio: 200 | Estado: P1 | Tamano: 300'>
+      <strong>P1</strong>
+      <span>200 (300)</span>
+    </div>
+    <div class='bloque' style='width: 40%; background-color: #e0e7ff;' title='Inicio: 500 | Estado: PE1 | Tamano: 800'>
+      <strong>PE1</strong>
+      <span>500 (800)</span>
+    </div>
+    <div class='bloque' style='width: 10%; background-color: #fef3c7;' title='Inicio: 1300 | Estado: P2 | Tamano: 200'>
+      <strong>P2</strong>
+      <span>1300 (200)</span>
+    </div>
+    <div class='bloque' style='width: 15%; background-color: #fae8ff;' title='Inicio: 1500 | Estado: PE2 | Tamano: 300'>
+      <strong>PE2</strong>
+      <span>1500 (300)</span>
+    </div>
+    <div class='bloque' style='width: 10%; background-color: #e2e8f0;' title='Inicio: 1800 | Estado: hueco | Tamano: 200'>
+      <strong>hueco</strong>
+      <span>1800 (200)</span>
+    </div>
+  </div>
+  <div class='regla'><span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000</span></div>
+</div>
+<div class='fila'>
+  <div class='cabecera'>
+    <span class='instante'>Instante 60</span>
+    <span class='eventos'>Entra P3 (200 uds)</span>
+  </div>
+  <div class='barra'>
+    <div class='bloque' style='width: 10%; background-color: #d1fae5;' title='Inicio: 0 | Estado: OS | Tamano: 200'>
+      <strong>OS</strong>
+      <span>0 (200)</span>
+    </div>
+    <div class='bloque' style='width: 15%; background-color: #dbeafe;' title='Inicio: 200 | Estado: P1 | Tamano: 300'>
+      <strong>P1</strong>
+      <span>200 (300)</span>
+    </div>
+    <div class='bloque' style='width: 40%; background-color: #e0e7ff;' title='Inicio: 500 | Estado: PE1 | Tamano: 800'>
+      <strong>PE1</strong>
+      <span>500 (800)</span>
+    </div>
+    <div class='bloque' style='width: 10%; background-color: #fef3c7;' title='Inicio: 1300 | Estado: P2 | Tamano: 200'>
+      <strong>P2</strong>
+      <span>1300 (200)</span>
+    </div>
+    <div class='bloque' style='width: 15%; background-color: #fae8ff;' title='Inicio: 1500 | Estado: PE2 | Tamano: 300'>
+      <strong>PE2</strong>
+      <span>1500 (300)</span>
+    </div>
+    <div class='bloque' style='width: 10%; background-color: #ffedd5;' title='Inicio: 1800 | Estado: P3 | Tamano: 200'>
+      <strong>P3</strong>
+      <span>1800 (200)</span>
+    </div>
+  </div>
+  <div class='regla'><span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000</span></div>
+</div>
+<div class='fila'>
+  <div class='cabecera'>
+    <span class='instante'>Instante 70</span>
+    <span class='eventos'>Sale PE2 (libera 300 uds) &bull; Entra P4 (300 uds)</span>
+  </div>
+  <div class='barra'>
+    <div class='bloque' style='width: 10%; background-color: #d1fae5;' title='Inicio: 0 | Estado: OS | Tamano: 200'>
+      <strong>OS</strong>
+      <span>0 (200)</span>
+    </div>
+    <div class='bloque' style='width: 15%; background-color: #dbeafe;' title='Inicio: 200 | Estado: P1 | Tamano: 300'>
+      <strong>P1</strong>
+      <span>200 (300)</span>
+    </div>
+    <div class='bloque' style='width: 40%; background-color: #e0e7ff;' title='Inicio: 500 | Estado: PE1 | Tamano: 800'>
+      <strong>PE1</strong>
+      <span>500 (800)</span>
+    </div>
+    <div class='bloque' style='width: 10%; background-color: #fef3c7;' title='Inicio: 1300 | Estado: P2 | Tamano: 200'>
+      <strong>P2</strong>
+      <span>1300 (200)</span>
+    </div>
+    <div class='bloque' style='width: 15%; background-color: #fce7f3;' title='Inicio: 1500 | Estado: P4 | Tamano: 300'>
+      <strong>P4</strong>
+      <span>1500 (300)</span>
+    </div>
+    <div class='bloque' style='width: 10%; background-color: #ffedd5;' title='Inicio: 1800 | Estado: P3 | Tamano: 200'>
+      <strong>P3</strong>
+      <span>1800 (200)</span>
+    </div>
+  </div>
+  <div class='regla'><span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000</span></div>
+</div>
+<div class='fila'>
+  <div class='cabecera'>
+    <span class='instante'>Instante 80</span>
+    <span class='eventos'>Sale PE1 (libera 800 uds) &bull; Entra P5 (400 uds)</span>
+  </div>
+  <div class='barra'>
+    <div class='bloque' style='width: 10%; background-color: #d1fae5;' title='Inicio: 0 | Estado: OS | Tamano: 200'>
+      <strong>OS</strong>
+      <span>0 (200)</span>
+    </div>
+    <div class='bloque' style='width: 15%; background-color: #dbeafe;' title='Inicio: 200 | Estado: P1 | Tamano: 300'>
+      <strong>P1</strong>
+      <span>200 (300)</span>
+    </div>
+    <div class='bloque' style='width: 20%; background-color: #ccfbf1;' title='Inicio: 500 | Estado: P5 | Tamano: 400'>
+      <strong>P5</strong>
+      <span>500 (400)</span>
+    </div>
+    <div class='bloque' style='width: 20%; background-color: #e2e8f0;' title='Inicio: 900 | Estado: hueco | Tamano: 400'>
+      <strong>hueco</strong>
+      <span>900 (400)</span>
+    </div>
+    <div class='bloque' style='width: 10%; background-color: #fef3c7;' title='Inicio: 1300 | Estado: P2 | Tamano: 200'>
+      <strong>P2</strong>
+      <span>1300 (200)</span>
+    </div>
+    <div class='bloque' style='width: 15%; background-color: #fce7f3;' title='Inicio: 1500 | Estado: P4 | Tamano: 300'>
+      <strong>P4</strong>
+      <span>1500 (300)</span>
+    </div>
+    <div class='bloque' style='width: 10%; background-color: #ffedd5;' title='Inicio: 1800 | Estado: P3 | Tamano: 200'>
+      <strong>P3</strong>
+      <span>1800 (200)</span>
+    </div>
+  </div>
+  <div class='regla'><span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000</span></div>
+</div>
+<div class='fila'>
+  <div class='cabecera'>
+    <span class='instante'>Instante 90</span>
+    <span class='eventos'>Entra P6 (200 uds)</span>
+  </div>
+  <div class='barra'>
+    <div class='bloque' style='width: 10%; background-color: #d1fae5;' title='Inicio: 0 | Estado: OS | Tamano: 200'>
+      <strong>OS</strong>
+      <span>0 (200)</span>
+    </div>
+    <div class='bloque' style='width: 15%; background-color: #dbeafe;' title='Inicio: 200 | Estado: P1 | Tamano: 300'>
+      <strong>P1</strong>
+      <span>200 (300)</span>
+    </div>
+    <div class='bloque' style='width: 20%; background-color: #ccfbf1;' title='Inicio: 500 | Estado: P5 | Tamano: 400'>
+      <strong>P5</strong>
+      <span>500 (400)</span>
+    </div>
+    <div class='bloque' style='width: 10%; background-color: #f3e8ff;' title='Inicio: 900 | Estado: P6 | Tamano: 200'>
+      <strong>P6</strong>
+      <span>900 (200)</span>
+    </div>
+    <div class='bloque' style='width: 10%; background-color: #e2e8f0;' title='Inicio: 1100 | Estado: hueco | Tamano: 200'>
+      <strong>hueco</strong>
+      <span>1100 (200)</span>
+    </div>
+    <div class='bloque' style='width: 10%; background-color: #fef3c7;' title='Inicio: 1300 | Estado: P2 | Tamano: 200'>
+      <strong>P2</strong>
+      <span>1300 (200)</span>
+    </div>
+    <div class='bloque' style='width: 15%; background-color: #fce7f3;' title='Inicio: 1500 | Estado: P4 | Tamano: 300'>
+      <strong>P4</strong>
+      <span>1500 (300)</span>
+    </div>
+    <div class='bloque' style='width: 10%; background-color: #ffedd5;' title='Inicio: 1800 | Estado: P3 | Tamano: 200'>
+      <strong>P3</strong>
+      <span>1800 (200)</span>
+    </div>
+  </div>
+  <div class='regla'><span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000</span></div>
+</div>
+<div class='fila'>
+  <div class='cabecera'>
+    <span class='instante'>Instante 100</span>
+    <span class='eventos'>Sale OS (libera 200 uds) &bull; Sale P1 (libera 300 uds) &bull; Sale P2 (libera 200 uds) &bull; Sale P3 (libera 200 uds) &bull; Sale P4 (libera 300 uds) &bull; Sale P5 (libera 400 uds) &bull; Sale P6 (libera 200 uds)</span>
+  </div>
+  <div class='barra'>
+    <div class='bloque' style='width: 100%; background-color: #e2e8f0;' title='Inicio: 0 | Estado: hueco | Tamano: 2000'>
+      <strong>hueco</strong>
+      <span>0 (2000)</span>
+    </div>
+  </div>
+  <div class='regla'><span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000</span></div>
+</div>
+<div class='fila'>
+  <div class='cabecera'>
+    <span class='instante'>Instante 110</span>
+    <span class='eventos'>Entra OS (200 uds)</span>
+  </div>
+  <div class='barra'>
+    <div class='bloque' style='width: 10%; background-color: #d1fae5;' title='Inicio: 0 | Estado: OS | Tamano: 200'>
+      <strong>OS</strong>
+      <span>0 (200)</span>
+    </div>
+    <div class='bloque' style='width: 90%; background-color: #e2e8f0;' title='Inicio: 200 | Estado: hueco | Tamano: 1800'>
+      <strong>hueco</strong>
+      <span>200 (1800)</span>
+    </div>
+  </div>
+  <div class='regla'><span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000</span></div>
+</div>
+<div class='fila'>
+  <div class='cabecera'>
+    <span class='instante'>Instante 120</span>
+    <span class='eventos'>Entra P1 (300 uds)</span>
+  </div>
+  <div class='barra'>
+    <div class='bloque' style='width: 10%; background-color: #d1fae5;' title='Inicio: 0 | Estado: OS | Tamano: 200'>
+      <strong>OS</strong>
+      <span>0 (200)</span>
+    </div>
+    <div class='bloque' style='width: 15%; background-color: #dbeafe;' title='Inicio: 200 | Estado: P1 | Tamano: 300'>
+      <strong>P1</strong>
+      <span>200 (300)</span>
+    </div>
+    <div class='bloque' style='width: 75%; background-color: #e2e8f0;' title='Inicio: 500 | Estado: hueco | Tamano: 1500'>
+      <strong>hueco</strong>
+      <span>500 (1500)</span>
+    </div>
+  </div>
+  <div class='regla'><span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000</span></div>
+</div>
+<div class='fila'>
+  <div class='cabecera'>
+    <span class='instante'>Instante 130</span>
+    <span class='eventos'>Entra PE1 (800 uds)</span>
+  </div>
+  <div class='barra'>
+    <div class='bloque' style='width: 10%; background-color: #d1fae5;' title='Inicio: 0 | Estado: OS | Tamano: 200'>
+      <strong>OS</strong>
+      <span>0 (200)</span>
+    </div>
+    <div class='bloque' style='width: 15%; background-color: #dbeafe;' title='Inicio: 200 | Estado: P1 | Tamano: 300'>
+      <strong>P1</strong>
+      <span>200 (300)</span>
+    </div>
+    <div class='bloque' style='width: 40%; background-color: #e0e7ff;' title='Inicio: 500 | Estado: PE1 | Tamano: 800'>
+      <strong>PE1</strong>
+      <span>500 (800)</span>
+    </div>
+    <div class='bloque' style='width: 35%; background-color: #e2e8f0;' title='Inicio: 1300 | Estado: hueco | Tamano: 700'>
+      <strong>hueco</strong>
+      <span>1300 (700)</span>
+    </div>
+  </div>
+  <div class='regla'><span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000</span></div>
+</div>
+<div class='fila'>
+  <div class='cabecera'>
+    <span class='instante'>Instante 140</span>
+    <span class='eventos'>Entra P2 (200 uds)</span>
+  </div>
+  <div class='barra'>
+    <div class='bloque' style='width: 10%; background-color: #d1fae5;' title='Inicio: 0 | Estado: OS | Tamano: 200'>
+      <strong>OS</strong>
+      <span>0 (200)</span>
+    </div>
+    <div class='bloque' style='width: 15%; background-color: #dbeafe;' title='Inicio: 200 | Estado: P1 | Tamano: 300'>
+      <strong>P1</strong>
+      <span>200 (300)</span>
+    </div>
+    <div class='bloque' style='width: 40%; background-color: #e0e7ff;' title='Inicio: 500 | Estado: PE1 | Tamano: 800'>
+      <strong>PE1</strong>
+      <span>500 (800)</span>
+    </div>
+    <div class='bloque' style='width: 10%; background-color: #fef3c7;' title='Inicio: 1300 | Estado: P2 | Tamano: 200'>
+      <strong>P2</strong>
+      <span>1300 (200)</span>
+    </div>
+    <div class='bloque' style='width: 25%; background-color: #e2e8f0;' title='Inicio: 1500 | Estado: hueco | Tamano: 500'>
+      <strong>hueco</strong>
+      <span>1500 (500)</span>
+    </div>
+  </div>
+  <div class='regla'><span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000</span></div>
+</div>
+<div class='fila'>
+  <div class='cabecera'>
+    <span class='instante'>Instante 150</span>
+    <span class='eventos'>Entra PE2 (300 uds)</span>
+  </div>
+  <div class='barra'>
+    <div class='bloque' style='width: 10%; background-color: #d1fae5;' title='Inicio: 0 | Estado: OS | Tamano: 200'>
+      <strong>OS</strong>
+      <span>0 (200)</span>
+    </div>
+    <div class='bloque' style='width: 15%; background-color: #dbeafe;' title='Inicio: 200 | Estado: P1 | Tamano: 300'>
+      <strong>P1</strong>
+      <span>200 (300)</span>
+    </div>
+    <div class='bloque' style='width: 40%; background-color: #e0e7ff;' title='Inicio: 500 | Estado: PE1 | Tamano: 800'>
+      <strong>PE1</strong>
+      <span>500 (800)</span>
+    </div>
+    <div class='bloque' style='width: 10%; background-color: #fef3c7;' title='Inicio: 1300 | Estado: P2 | Tamano: 200'>
+      <strong>P2</strong>
+      <span>1300 (200)</span>
+    </div>
+    <div class='bloque' style='width: 15%; background-color: #fae8ff;' title='Inicio: 1500 | Estado: PE2 | Tamano: 300'>
+      <strong>PE2</strong>
+      <span>1500 (300)</span>
+    </div>
+    <div class='bloque' style='width: 10%; background-color: #e2e8f0;' title='Inicio: 1800 | Estado: hueco | Tamano: 200'>
+      <strong>hueco</strong>
+      <span>1800 (200)</span>
+    </div>
+  </div>
+  <div class='regla'><span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000</span></div>
+</div>
+<div class='fila'>
+  <div class='cabecera'>
+    <span class='instante'>Instante 160</span>
+    <span class='eventos'>Entra P3 (200 uds)</span>
+  </div>
+  <div class='barra'>
+    <div class='bloque' style='width: 10%; background-color: #d1fae5;' title='Inicio: 0 | Estado: OS | Tamano: 200'>
+      <strong>OS</strong>
+      <span>0 (200)</span>
+    </div>
+    <div class='bloque' style='width: 15%; background-color: #dbeafe;' title='Inicio: 200 | Estado: P1 | Tamano: 300'>
+      <strong>P1</strong>
+      <span>200 (300)</span>
+    </div>
+    <div class='bloque' style='width: 40%; background-color: #e0e7ff;' title='Inicio: 500 | Estado: PE1 | Tamano: 800'>
+      <strong>PE1</strong>
+      <span>500 (800)</span>
+    </div>
+    <div class='bloque' style='width: 10%; background-color: #fef3c7;' title='Inicio: 1300 | Estado: P2 | Tamano: 200'>
+      <strong>P2</strong>
+      <span>1300 (200)</span>
+    </div>
+    <div class='bloque' style='width: 15%; background-color: #fae8ff;' title='Inicio: 1500 | Estado: PE2 | Tamano: 300'>
+      <strong>PE2</strong>
+      <span>1500 (300)</span>
+    </div>
+    <div class='bloque' style='width: 10%; background-color: #ffedd5;' title='Inicio: 1800 | Estado: P3 | Tamano: 200'>
+      <strong>P3</strong>
+      <span>1800 (200)</span>
+    </div>
+  </div>
+  <div class='regla'><span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000</span></div>
+</div>
+<div class='fila'>
+  <div class='cabecera'>
+    <span class='instante'>Instante 170</span>
+    <span class='eventos'>Sale PE1 (libera 800 uds) &bull; Sale PE2 (libera 300 uds) &bull; Entra P4 (300 uds)</span>
+  </div>
+  <div class='barra'>
+    <div class='bloque' style='width: 10%; background-color: #d1fae5;' title='Inicio: 0 | Estado: OS | Tamano: 200'>
+      <strong>OS</strong>
+      <span>0 (200)</span>
+    </div>
+    <div class='bloque' style='width: 15%; background-color: #dbeafe;' title='Inicio: 200 | Estado: P1 | Tamano: 300'>
+      <strong>P1</strong>
+      <span>200 (300)</span>
+    </div>
+    <div class='bloque' style='width: 40%; background-color: #e2e8f0;' title='Inicio: 500 | Estado: hueco | Tamano: 800'>
+      <strong>hueco</strong>
+      <span>500 (800)</span>
+    </div>
+    <div class='bloque' style='width: 10%; background-color: #fef3c7;' title='Inicio: 1300 | Estado: P2 | Tamano: 200'>
+      <strong>P2</strong>
+      <span>1300 (200)</span>
+    </div>
+    <div class='bloque' style='width: 15%; background-color: #fce7f3;' title='Inicio: 1500 | Estado: P4 | Tamano: 300'>
+      <strong>P4</strong>
+      <span>1500 (300)</span>
+    </div>
+    <div class='bloque' style='width: 10%; background-color: #ffedd5;' title='Inicio: 1800 | Estado: P3 | Tamano: 200'>
+      <strong>P3</strong>
+      <span>1800 (200)</span>
+    </div>
+  </div>
+  <div class='regla'><span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000</span></div>
+</div>
+<div class='fila'>
+  <div class='cabecera'>
+    <span class='instante'>Instante 180</span>
+    <span class='eventos'>Entra P5 (400 uds)</span>
+  </div>
+  <div class='barra'>
+    <div class='bloque' style='width: 10%; background-color: #d1fae5;' title='Inicio: 0 | Estado: OS | Tamano: 200'>
+      <strong>OS</strong>
+      <span>0 (200)</span>
+    </div>
+    <div class='bloque' style='width: 15%; background-color: #dbeafe;' title='Inicio: 200 | Estado: P1 | Tamano: 300'>
+      <strong>P1</strong>
+      <span>200 (300)</span>
+    </div>
+    <div class='bloque' style='width: 20%; background-color: #ccfbf1;' title='Inicio: 500 | Estado: P5 | Tamano: 400'>
+      <strong>P5</strong>
+      <span>500 (400)</span>
+    </div>
+    <div class='bloque' style='width: 20%; background-color: #e2e8f0;' title='Inicio: 900 | Estado: hueco | Tamano: 400'>
+      <strong>hueco</strong>
+      <span>900 (400)</span>
+    </div>
+    <div class='bloque' style='width: 10%; background-color: #fef3c7;' title='Inicio: 1300 | Estado: P2 | Tamano: 200'>
+      <strong>P2</strong>
+      <span>1300 (200)</span>
+    </div>
+    <div class='bloque' style='width: 15%; background-color: #fce7f3;' title='Inicio: 1500 | Estado: P4 | Tamano: 300'>
+      <strong>P4</strong>
+      <span>1500 (300)</span>
+    </div>
+    <div class='bloque' style='width: 10%; background-color: #ffedd5;' title='Inicio: 1800 | Estado: P3 | Tamano: 200'>
+      <strong>P3</strong>
+      <span>1800 (200)</span>
+    </div>
+  </div>
+  <div class='regla'><span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000</span></div>
+</div>
+<div class='fila'>
+  <div class='cabecera'>
+    <span class='instante'>Instante 190</span>
+    <span class='eventos'>Entra P6 (200 uds)</span>
+  </div>
+  <div class='barra'>
+    <div class='bloque' style='width: 10%; background-color: #d1fae5;' title='Inicio: 0 | Estado: OS | Tamano: 200'>
+      <strong>OS</strong>
+      <span>0 (200)</span>
+    </div>
+    <div class='bloque' style='width: 15%; background-color: #dbeafe;' title='Inicio: 200 | Estado: P1 | Tamano: 300'>
+      <strong>P1</strong>
+      <span>200 (300)</span>
+    </div>
+    <div class='bloque' style='width: 20%; background-color: #ccfbf1;' title='Inicio: 500 | Estado: P5 | Tamano: 400'>
+      <strong>P5</strong>
+      <span>500 (400)</span>
+    </div>
+    <div class='bloque' style='width: 10%; background-color: #f3e8ff;' title='Inicio: 900 | Estado: P6 | Tamano: 200'>
+      <strong>P6</strong>
+      <span>900 (200)</span>
+    </div>
+    <div class='bloque' style='width: 10%; background-color: #e2e8f0;' title='Inicio: 1100 | Estado: hueco | Tamano: 200'>
+      <strong>hueco</strong>
+      <span>1100 (200)</span>
+    </div>
+    <div class='bloque' style='width: 10%; background-color: #fef3c7;' title='Inicio: 1300 | Estado: P2 | Tamano: 200'>
+      <strong>P2</strong>
+      <span>1300 (200)</span>
+    </div>
+    <div class='bloque' style='width: 15%; background-color: #fce7f3;' title='Inicio: 1500 | Estado: P4 | Tamano: 300'>
+      <strong>P4</strong>
+      <span>1500 (300)</span>
+    </div>
+    <div class='bloque' style='width: 10%; background-color: #ffedd5;' title='Inicio: 1800 | Estado: P3 | Tamano: 200'>
+      <strong>P3</strong>
+      <span>1800 (200)</span>
+    </div>
+  </div>
+  <div class='regla'><span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000</span></div>
+</div>
+<div class='fila'>
+  <div class='cabecera'>
+    <span class='instante'>Instante 200</span>
+    <span class='eventos'>Sale OS (libera 200 uds) &bull; Sale P1 (libera 300 uds) &bull; Sale P2 (libera 200 uds) &bull; Sale P3 (libera 200 uds) &bull; Sale P4 (libera 300 uds) &bull; Sale P5 (libera 400 uds) &bull; Sale P6 (libera 200 uds)</span>
+  </div>
+  <div class='barra'>
+    <div class='bloque' style='width: 100%; background-color: #e2e8f0;' title='Inicio: 0 | Estado: hueco | Tamano: 2000'>
+      <strong>hueco</strong>
+      <span>0 (2000)</span>
+    </div>
+  </div>
+  <div class='regla'><span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000</span></div>
+</div>
+</body>
+</html>
